@@ -1,0 +1,398 @@
+{
+  "name": "My workflow 3",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Additional Functions\n\nSMS Confirmation\nAnswer FAQ\nTransfer Call to Human\nReschedule Appointments\nSpeak Every Language\nMachine Learning\nLead Qualification\nCustom CRM Integration\nFollow up with Phone Call\nFollow up with SMS\n\nI teach these in my Skool community: https://www.skool.com/anthony-ton-ai-voice-agents-3565\n",
+        "height": 272,
+        "width": 288
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        672,
+        64
+      ],
+      "typeVersion": 1,
+      "id": "046623e7-5b18-4a17-bc30-1a86a6e59a1c",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "calendar": {
+          "__rl": true,
+          "value": "connordelahunty2000@gmail.com",
+          "mode": "list",
+          "cachedResultName": "connordelahunty2000@gmail.com"
+        },
+        "start": "={{ $('VAPI Tool Call Webhook').item.json.body.message.toolCalls[0].function.arguments.startDateTime }}",
+        "end": "={{ $('VAPI Tool Call Webhook').item.json.body.message.toolCalls[0].function.arguments.endDateTime }}",
+        "additionalFields": {}
+      },
+      "id": "0a98f690-c512-42a0-af27-3dc73bfe0986",
+      "name": "3. Book Appointment in Google Calendar",
+      "type": "n8n-nodes-base.googleCalendar",
+      "typeVersion": 1.3,
+      "position": [
+        240,
+        80
+      ],
+      "credentials": {
+        "googleCalendarOAuth2Api": {
+          "id": "bvqhizCtgdU09ceU",
+          "name": "Google Calendar account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "getAll",
+        "calendar": {
+          "__rl": true,
+          "value": "connordelahunty2000@gmail.com",
+          "mode": "list",
+          "cachedResultName": "connordelahunty2000@gmail.com"
+        },
+        "returnAll": true,
+        "timeMin": "={{ $('VAPI Tool Call Webhook').item.json.body.message.toolCalls[0].function.arguments.initialSearchDateTime }}",
+        "timeMax": "={{ DateTime.fromISO($('VAPI Tool Call Webhook').item.json.body.message.toolCalls[0].function.arguments.initialSearchDateTime).endOf('day').toISO() }}",
+        "options": {}
+      },
+      "id": "04a1283a-3a62-4a34-bfbb-f07a187051c1",
+      "name": "2. Get Google Calendar Events",
+      "type": "n8n-nodes-base.googleCalendar",
+      "typeVersion": 1.3,
+      "position": [
+        464,
+        -112
+      ],
+      "alwaysOutputData": true,
+      "credentials": {
+        "googleCalendarOAuth2Api": {
+          "id": "bvqhizCtgdU09ceU",
+          "name": "Google Calendar account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "80297dae-adde-4206-a8c3-2b7f77c5b88c",
+                    "leftValue": "={{ $('VAPI Tool Call Webhook').item.json.body.message.toolCalls[0].function.name }}",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "rightValue": "checkAvailability"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "checkAvailability"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "23430f94-7623-403d-a7d6-eae05ad2b801",
+                    "leftValue": "={{ $('VAPI Tool Call Webhook').item.json.body.message.toolCalls[0].function.name }}",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    },
+                    "rightValue": "bookAppointment"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "bookAppointment"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "906c0667-72e9-4e94-a599-f1e0c4bdb9d7",
+      "name": "Route by Tool Name",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        16,
+        64
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "ebd84068-b6eb-491e-b1f9-faef9ae68c72",
+              "name": "ownerName",
+              "value": "the Silk Beauty team",
+              "type": "string"
+            },
+            {
+              "id": "7faa3213-dc94-4928-b658-12f8003b4cc9",
+              "name": "businessName",
+              "value": "Silk Beauty Salon",
+              "type": "string"
+            },
+            {
+              "id": "3bb3bbb6-a7e7-4bad-99fc-99f2d9ce6ea5",
+              "name": "serviceName",
+              "value": "Hair Appointment",
+              "type": "string"
+            },
+            {
+              "id": "1fec2f61-2072-4d2b-b323-b20dc8be1eee",
+              "name": "timeZone",
+              "value": "Europe/London",
+              "type": "string"
+            },
+            {
+              "id": "4262429e-b497-4b14-88a0-c1747465cb2c",
+              "name": "workdayStartHour",
+              "value": 9,
+              "type": "number"
+            },
+            {
+              "id": "8ad05af7-a5ae-4838-bf60-e45b0c2021a7",
+              "name": "workdayEndHour",
+              "value": 17,
+              "type": "number"
+            },
+            {
+              "id": "d618f037-a077-43ad-9bb5-55eb21445947",
+              "name": "meetingDurationMinutes",
+              "value": 15,
+              "type": "number"
+            },
+            {
+              "id": "67453847-1958-45e5-aaf1-a042d9bb1c29",
+              "name": "bookingCadenceMinutes",
+              "value": 30,
+              "type": "number"
+            },
+            {
+              "id": "f166930f-a05f-4382-8017-6b3c94717840",
+              "name": "bufferBeforeMinutes",
+              "value": 15,
+              "type": "number"
+            },
+            {
+              "id": "dee10f61-c71e-4377-80a3-69de66c8a73a",
+              "name": "bufferAfterMinutes",
+              "value": 15,
+              "type": "number"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -208,
+        80
+      ],
+      "id": "f1e4fcf3-69e0-400b-a1fb-92de808a7cc5",
+      "name": "1. Variables"
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "vapi-appointment-setter-webhook",
+        "authentication": "headerAuth",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "ba7af305-030c-4a69-82da-483d75fc6280",
+      "name": "VAPI Tool Call Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        -432,
+        80
+      ],
+      "webhookId": "vapi-appointment-setter-webhook",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "oocD3QYH2qE8B6mu",
+          "name": "Header Auth account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { \"result\": \"The appointment has been successfully booked.\" } }}",
+        "options": {}
+      },
+      "id": "a1b1dc37-5f98-4ade-bc06-440374eea893",
+      "name": "Internal: Respond with Booking Confirmation",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        464,
+        80
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{\n  {\n    \"results\": [\n      {\n        \"toolCallId\": $json.toolCallId,\n        \"result\": JSON.stringify({ \"availableSlots\": $json.availableSlots })\n      }\n    ]\n  }\n}}",
+        "options": {}
+      },
+      "id": "9db1a865-6bed-4556-b6a1-5c436605efae",
+      "name": "Internal: Respond with Available Times",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        912,
+        -112
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// This node reads its settings from its direct input. Do not edit.\nconst config = $('Internal: Calculate Potential Slots').item.json;\nconst potentialSlots = config.potentialSlots;\nconst busyEvents = $('2. Get Google Calendar Events').all();\n\n// Get the toolCallId from the previous node's data to pass it along.\nconst toolCallId = $('VAPI Tool Call Webhook').first().json.body.message.toolCalls[0].id;\n\n// FIX: Filter out empty/invalid events before trying to map over them.\nconst busyIntervals = busyEvents\n  .filter(event => event.json.start && event.json.start.dateTime) \n  .map(event => {\n    const start = new Date(event.json.start.dateTime);\n    const end = new Date(event.json.end.dateTime);\n    const startWithBuffer = new Date(start.getTime() - config.bufferBeforeMinutes * 60000);\n    const endWithBuffer = new Date(end.getTime() + config.bufferAfterMinutes * 60000);\n    return { start: startWithBuffer, end: endWithBuffer };\n  });\n\nconst availableSlots = potentialSlots.filter(slot => {\n  const meetingStart = new Date(slot.start);\n  const meetingEnd = new Date(meetingStart.getTime() + config.meetingDurationMinutes * 60000);\n  if (meetingStart < new Date()) { return false; }\n  const isOverlapping = busyIntervals.some(busy => (meetingStart < busy.end) && (meetingEnd > busy.start));\n  return !isOverlapping;\n});\n\nconst formattedSlots = availableSlots.map(slot => {\n  const date = new Date(slot.start);\n  const humanReadable = date.toLocaleString('en-US', {\n    timeZone: config.timeZone,\n    weekday: 'long', month: 'long', day: 'numeric',\n    hour: 'numeric', minute: '2-digit', hour12: true,\n  });\n  const isoDateTime = slot.start;\n  return { humanReadable, isoDateTime };\n});\n\n// We return a new object containing BOTH the toolCallId and the available slots.\nreturn [{\n  json: {\n    toolCallId: toolCallId,\n    availableSlots: formattedSlots\n  }\n}];"
+      },
+      "id": "4a4b99cd-0498-431e-ad4b-c47a2c1cd452",
+      "name": "Internal: Filter for Available Slots",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        688,
+        -112
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// This node reads its settings from its direct input. Do not edit.\nconst potentialSlots = [];\n\n// The config data is in the '$json' object, which is this node's input.\nconst config = $json;\n\nconst initialISO = $('VAPI Tool Call Webhook').item.json.body.message.toolCalls[0].function.arguments.initialSearchDateTime;\n\nconst datePart = initialISO.split('T')[0];\nconst offsetPart = initialISO.slice(-6);\n\n// This code correctly converts the numbers (e.g., 8) into two-digit strings (e.g., \"08\")\nconst startHourString = String(config.workdayStartHour).padStart(2, '0');\nconst endHourString = String(config.workdayEndHour).padStart(2, '0');\n\nconst workdayStartISO = `${datePart}T${startHourString}:00:00${offsetPart}`;\nconst workdayEndISO = `${datePart}T${endHourString}:00:00${offsetPart}`;\n\nlet currentSlot = new Date(workdayStartISO);\nconst endOfWorkday = new Date(workdayEndISO);\n\nwhile (currentSlot.getTime() < endOfWorkday.getTime()) {\n  const slotEnd = new Date(currentSlot.getTime() + config.bookingCadenceMinutes * 60000);\n  potentialSlots.push({\n    start: currentSlot.toISOString(),\n    end: slotEnd.toISOString(),\n  });\n  currentSlot = slotEnd;\n}\n\n// We merge the webhook body with the new potentialSlots\nreturn [{\n  json: {\n    ...$json, // Keep all original data from the webhook and variables\n    potentialSlots: potentialSlots\n  }\n}];"
+      },
+      "id": "e948cbc9-3ca9-4518-bedb-1db6859ec019",
+      "name": "Internal: Calculate Potential Slots",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        240,
+        -112
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Route by Tool Name": {
+      "main": [
+        [
+          {
+            "node": "Internal: Calculate Potential Slots",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "3. Book Appointment in Google Calendar",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "1. Variables": {
+      "main": [
+        [
+          {
+            "node": "Route by Tool Name",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "VAPI Tool Call Webhook": {
+      "main": [
+        [
+          {
+            "node": "1. Variables",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "3. Book Appointment in Google Calendar": {
+      "main": [
+        [
+          {
+            "node": "Internal: Respond with Booking Confirmation",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "2. Get Google Calendar Events": {
+      "main": [
+        [
+          {
+            "node": "Internal: Filter for Available Slots",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Internal: Filter for Available Slots": {
+      "main": [
+        [
+          {
+            "node": "Internal: Respond with Available Times",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Internal: Calculate Potential Slots": {
+      "main": [
+        [
+          {
+            "node": "2. Get Google Calendar Events",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "103a12fa-60c5-41da-9802-95c71053304a",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "182b628f99ce49f22bff9209b3841bb8934f2726ea7b9d8fa529b72001c12363"
+  },
+  "id": "RhjiC8X43Czr6dB7",
+  "tags": []
+}

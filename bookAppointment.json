@@ -1,0 +1,22 @@
+{
+  "type": "object",
+  "properties": {
+    "clientName": {
+      "description": "The full name of the person booking the appointment.",
+      "type": "string"
+    },
+    "endDateTime": {
+      "description": "The end date and time for the appointment, 15 minutes after the startDateTime. Example: '2025-07-15T14:45:00-05:00'.",
+      "type": "string"
+    },
+    "startDateTime": {
+      "description": "The exact start date and time for the appointment in ISO 8601 format. Example: '2025-07-15T14:30:00-05:00'.",
+      "type": "string"
+    }
+  },
+  "required": [
+    "clientName",
+    "startDateTime",
+    "endDateTime"
+  ]
+}

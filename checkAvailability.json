@@ -1,0 +1,12 @@
+{
+  "type": "object",
+  "properties": {
+    "initialSearchDateTime": {
+      "description": "The target date for the availability search, formatted as a full ISO 8601 datetime string representing midnight (00:00:00) in the 'America/Chicago' timezone. The AI must calculate this based on the user's request (e.g., 'tomorrow', 'next Tuesday'). Example for July 15th, 2025: '2025-07-15T00:00:00-05:00'.",
+      "type": "string"
+    }
+  },
+  "required": [
+    "initialSearchDateTime"
+  ]
+}
